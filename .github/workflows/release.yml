@@ -26,9 +26,10 @@ jobs:
           extract: false
           token: ${{ github.token }}
 
+      # This action pins a working VsixPublisher. The one in the runner's Visual Studio 18.13 rejects every upload with VS30063.
       - name: Visual Studio Marketplace Publisher
-        uses: CalvinAllen/action-vs-marketplace-publish@v1
+        uses: madskristensen/publish-marketplace@13c084dbc985120c3e88f5cb194df3b97f39ad3b # v2.2.3
         with:
-          marketplace-pat: ${{ secrets.vs_marketplace_pat }}
-          publish-manifest-path: vsixManifest.json
-          vsix-path: output/conan-vs-extension.vsix
+          extension-file: output/conan-vs-extension.vsix
+          publish-manifest-file: vsixManifest.json
+          personal-access-code: ${{ secrets.vs_marketplace_pat }}
